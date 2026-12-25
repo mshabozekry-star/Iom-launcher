@@ -1,0 +1,17 @@
+name: Build launcher
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install PySide6 "minecraft-launcher-lib>=8" requests pyinstaller
+      - run: pyinstaller --onefile --windowed --name ImperiumLauncher --collect-data minecraft_launcher_lib imperium_launcher.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ImperiumLauncher
+          path: dist/ImperiumLauncher.exe
+          
